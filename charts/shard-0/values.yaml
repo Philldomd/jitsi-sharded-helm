@@ -1,0 +1,15 @@
+jitsi-meet:
+  nameOverride: "shard-0"
+  publicURL: "https://controll.test"
+  prosody:
+    imagePullPolicy: Always
+    extraSecrets:
+      - name: "JWT_APP_SECRET"
+        valueFrom:
+          secretKeyRef:
+            name: jitsi-prosody-secret
+            key: jwt
+  jvb:
+    replicaCount: 1
+    imagePullPolicy: Always
+    useNodeIP: true

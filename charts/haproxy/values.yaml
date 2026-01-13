@@ -1,0 +1,32 @@
+namespace: temp
+shardCount: 2
+haproxy:
+  name: haproxy
+  image: haproxy:2.4
+  nodeAffinity:
+    enabled: true
+  ingressEnable: false
+  ingress:
+    # can be alb
+    class: haproxy
+    host: jitsi.example.org
+    tlsEnable: true
+    # albGroup: global
+  routeEnable: true
+  publicrouteEnable: true
+  publicroute:
+    host: controll.test
+  resources:
+    requests:
+      cpu: 50m
+      memory: 200Mi
+    limits:
+      cpu: 250m
+      memory: 500Mi
+jvb:
+  name: jvb
+  replicas: 3
+web:
+  name: web
+public_routes:
+ ip:  127.0.0.1

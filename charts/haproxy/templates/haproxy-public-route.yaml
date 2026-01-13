@@ -1,0 +1,20 @@
+{{ if $.Values.haproxy.publicrouteEnable -}}
+kind: Route
+apiVersion: route.openshift.io/v1
+metadata:
+  name: {{ $.Values.haproxy.name }}-public
+  namespace: {{ $.Values.namespace }}
+  labels:
+    scope: jitsi
+  annotations: 
+    haproxy.router.openshift.io/ip_whitelist: {{ $.Values.public_routes.ip }}
+spec:
+  host: {{ $.Values.haproxy.publicroute.host }}
+  to:
+    kind: Service
+    name: {{ if (gt ($.Values.shardCount | int) 1) }}haproxy{{ else }}shard-0-{{ $.Values.web.name }}{{ end }}
+    weight: 100
+  port:
+    targetPort: http
+  wildcardPolicy: None
+{{ end -}}

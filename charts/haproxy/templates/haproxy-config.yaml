@@ -1,0 +1,10 @@
+{{ if (gt ($.Values.shardCount | int) 1) -}}
+apiVersion: v1
+data:
+  haproxy.cfg: |
+    {{ tpl (.Files.Get "configs/haproxy/haproxy.cfg") . | nindent 4 }}
+kind: ConfigMap
+metadata:
+  name: haproxy-config
+  namespace: {{ $.Values.namespace }}
+{{ end -}}
